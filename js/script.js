@@ -33,3 +33,32 @@ window.addEventListener("scroll", function () {
     document.getElementById("progress-bar").style.width = progress + "%";
 
 });
+// =========================
+// Skills Progress Animation
+// =========================
+
+const skillsSection = document.querySelector(".skills");
+const progressBars = document.querySelectorAll(".skill-progress");
+
+let skillsAnimated = false;
+
+window.addEventListener("scroll", () => {
+
+    if (!skillsSection || skillsAnimated) return;
+
+    const sectionTop = skillsSection.getBoundingClientRect().top;
+    const triggerPoint = window.innerHeight - 150;
+
+    if (sectionTop < triggerPoint) {
+
+        progressBars.forEach(bar => {
+
+            const value = bar.getAttribute("data-progress");
+            bar.style.width = value + "%";
+
+        });
+
+        skillsAnimated = true;
+    }
+
+});
