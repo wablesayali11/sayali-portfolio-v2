@@ -1,8 +1,13 @@
-// =========================
-// Typing Animation
-// =========================
+// ==========================================
+// Portfolio Script - Sayali Wable
+// ==========================================
 
-var typed = new Typed("#typing", {
+
+// ==========================
+// Typing Animation
+// ==========================
+
+new Typed("#typing", {
     strings: [
         "Frontend Developer",
         "Java Developer",
@@ -16,101 +21,114 @@ var typed = new Typed("#typing", {
 });
 
 
-// =========================
-// Scroll Progress Bar
-// =========================
+// ==========================
+// DOM Elements
+// ==========================
 
-window.addEventListener("scroll", function () {
-
-    let scrollTop = document.documentElement.scrollTop;
-
-    let scrollHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-
-    let progress = (scrollTop / scrollHeight) * 100;
-
-    document.getElementById("progress-bar").style.width = progress + "%";
-
-});
-// =========================
-// Skills Progress Animation
-// =========================
-
+const progressBar = document.getElementById("progress-bar");
 const skillsSection = document.querySelector(".skills");
 const progressBars = document.querySelectorAll(".skill-progress");
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-links a");
+const revealElements = document.querySelectorAll(".reveal");
+const topBtn = document.getElementById("topBtn");
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mobileMenu = document.querySelector(".nav-links");
 
 let skillsAnimated = false;
 
+
+// ==========================
+// Scroll Events
+// ==========================
+
 window.addEventListener("scroll", () => {
 
-    if (!skillsSection || skillsAnimated) return;
+    progressScroll();
 
-    const sectionTop = skillsSection.getBoundingClientRect().top;
-    const triggerPoint = window.innerHeight - 150;
+    animateSkills();
 
-    if (sectionTop < triggerPoint) {
+    activeNavigation();
 
-        progressBars.forEach(bar => {
+    revealSections();
 
-            const value = bar.getAttribute("data-progress");
-            bar.style.width = value + "%";
+    backToTop();
+
+});
+
+
+// ==========================
+// Progress Bar
+// ==========================
+
+function progressScroll(){
+
+    const scrollTop = document.documentElement.scrollTop;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const progress = (scrollTop / scrollHeight) * 100;
+
+    progressBar.style.width = progress + "%";
+
+}
+
+
+// ==========================
+// Skills Animation
+// ==========================
+
+function animateSkills(){
+
+    if(!skillsSection || skillsAnimated) return;
+
+    const sectionTop =
+        skillsSection.getBoundingClientRect().top;
+
+    if(sectionTop < window.innerHeight - 150){
+
+        progressBars.forEach(bar=>{
+
+            bar.style.width =
+                bar.dataset.progress + "%";
 
         });
 
         skillsAnimated = true;
+
     }
 
-});
-// =========================
-// Active Navigation
-// =========================
+}
 
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".nav-links a");
 
-window.addEventListener("scroll", () => {
+// ==========================
+// Active Navbar
+// ==========================
+
+function activeNavigation(){
 
     let current = "";
 
-    sections.forEach(section => {
+    sections.forEach(section=>{
 
-        const sectionTop = section.offsetTop - 120;
+        if(window.scrollY >= section.offsetTop - 150){
 
-        if (window.scrollY >= sectionTop) {
-            current = section.getAttribute("id");
+            current = section.id;
+
         }
 
     });
 
-    navLinks.forEach(link => {
+    navLinks.forEach(link=>{
 
         link.classList.remove("active");
 
-        if (link.getAttribute("href") === "#" + current) {
+        if(link.getAttribute("href") === "#" + current){
+
             link.classList.add("active");
-        }
-
-    });
-
-});
-// =========================
-// Scroll Reveal Animation
-// =========================
-
-const reveals = document.querySelectorAll(".reveal");
-
-function revealSections() {
-
-    const windowHeight = window.innerHeight;
-
-    reveals.forEach(section => {
-
-        const top = section.getBoundingClientRect().top;
-
-        if (top < windowHeight - 120) {
-
-            section.classList.add("active");
 
         }
 
@@ -118,17 +136,34 @@ function revealSections() {
 
 }
 
-window.addEventListener("scroll", revealSections);
 
-// Run once when page loads
+// ==========================
+// Scroll Reveal
+// ==========================
+
+function revealSections(){
+
+    revealElements.forEach(item=>{
+
+        if(item.getBoundingClientRect().top
+            < window.innerHeight - 120){
+
+            item.classList.add("active");
+
+        }
+
+    });
+
+}
+
 revealSections();
-// =========================
-// Back To Top Button
-// =========================
 
-const topBtn = document.getElementById("topBtn");
 
-window.addEventListener("scroll", () => {
+// ==========================
+// Back To Top
+// ==========================
+
+function backToTop(){
 
     if(window.scrollY > 400){
 
@@ -142,9 +177,9 @@ window.addEventListener("scroll", () => {
 
     }
 
-});
+}
 
-topBtn.addEventListener("click", () => {
+topBtn.addEventListener("click",()=>{
 
     window.scrollTo({
 
@@ -155,3 +190,106 @@ topBtn.addEventListener("click", () => {
     });
 
 });
+
+
+// ==========================
+// Mobile Menu
+// ==========================
+
+if(menuToggle){
+
+    menuToggle.addEventListener("click",()=>{
+
+        mobileMenu.classList.toggle("active");
+
+        if(mobileMenu.classList.contains("active")){
+
+            menuToggle.innerHTML =
+            '<i class="fas fa-times"></i>';
+
+        }
+
+        else{
+
+            menuToggle.innerHTML =
+            '<i class="fas fa-bars"></i>';
+
+        }
+
+    });
+
+}
+
+
+// Close Menu After Clicking Link
+
+navLinks.forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        if(mobileMenu){
+
+            mobileMenu.classList.remove("active");
+
+        }
+
+        if(menuToggle){
+
+            menuToggle.innerHTML =
+            '<i class="fas fa-bars"></i>';
+
+        }
+
+    });
+
+});
+// =========================
+// EmailJS Contact Form
+// =========================
+
+emailjs.init("Oh9MBFGABG2ei2n42");
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const button = this.querySelector("button");
+
+        button.innerHTML = "Sending...";
+        button.disabled = true;
+
+        emailjs.sendForm(
+            "service_6eeovfy",
+            "template_munlk6f",
+            this
+        )
+
+        .then(() => {
+
+            alert("✅ Message sent successfully!");
+
+            contactForm.reset();
+
+            button.innerHTML = "Send Message";
+            button.disabled = false;
+
+        })
+
+        .catch((error) => {
+
+            console.error(error);
+
+            alert("❌ Failed to send message.");
+
+            button.innerHTML = "Send Message";
+            button.disabled = false;
+
+        });
+
+    });
+
+}

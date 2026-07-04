@@ -27,7 +27,7 @@
 
             <div class="logo">
                 Sayali<span>.</span>
-            </div>
+            </div> 
 
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
@@ -39,6 +39,10 @@
                 <li><a href="#certificates">Certificates</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+               <!-- Hamburger Menu -->
+             <div class="menu-toggle" id="menu-toggle">
+             <i class="fas fa-bars"></i>
+            </div>
 
         </nav>
     </header>
@@ -116,7 +120,7 @@
 
         <p>
             I am <strong>Sayali Wable</strong>, a Third-Year Engineering student at
-            <strong>ICEEM</strong> with a strong passion for Web Development and
+            International center of excellence in engineering and management <strong>(ICEEM)</strong>, Chhatrapati Sambhajinagar. with a strong passion for Web Development and
             Software Development.
 
             I enjoy building responsive websites, learning modern technologies,
@@ -309,96 +313,148 @@
         <h4>My Work</h4>
         <h2>Projects</h2>
     </div>
+<div class="projects-container">
 
-    <div class="projects-container">
+    <!-- Project 1 -->
 
-        <!-- Project 1 -->
+    <div class="project-card">
 
-        <div class="project-card">
+        <h3>🏥 Human Health Pharmaceutical Website</h3>
 
-            <h3>Personal Portfolio</h3>
+        <p>
+            Developed a modern and responsive pharmaceutical company website
+            with attractive UI, responsive navigation, product showcase,
+            smooth scrolling and contact section.
+        </p>
 
-            <p>
-                A modern responsive portfolio website built using
-                HTML, CSS and JavaScript with animations and
-                glassmorphism UI.
-            </p>
-
-            <div class="tech-stack">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-            </div>
-
-            <div class="project-buttons">
-
-                <a href="https://github.com/wablesayali11"
-                   target="_blank"
-                   class="btn">
-                    GitHub
-                </a>
-
-                <a href="#"
-                   class="btn btn2">
-                    Live Demo
-                </a>
-
-            </div>
-
+        <div class="tech-stack">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>Responsive</span>
         </div>
 
-        <!-- Project 2 -->
+        <div class="project-buttons">
 
-        <div class="project-card">
+            <a href="https://github.com/wablesayali11/human-health-website"
+               target="_blank"
+               class="btn">
+               GitHub
+            </a>
 
-            <h3>Student Management System</h3>
-
-            <p>
-                Java-based application to manage student records
-                with CRUD operations and database integration.
-            </p>
-
-            <div class="tech-stack">
-                <span>Java</span>
-                <span>SQL</span>
-            </div>
-
-            <div class="project-buttons">
-
-                <a href="https://github.com/wablesayali11"
-                   target="_blank"
-                   class="btn">
-                    GitHub
-                </a>
-
-                <a href="#"
-                   class="btn btn2">
-                    Live Demo
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- Project 3 -->
-
-        <div class="project-card">
-
-            <h3>More Projects Coming Soon...</h3>
-
-            <p>
-                Currently working on exciting web development
-                and Java projects. Stay tuned!
-            </p>
-
-            <div class="tech-stack">
-                <span>Frontend</span>
-                <span>Backend</span>
-            </div>
+            <a href="#"
+               class="btn btn2">
+               Live Demo
+            </a>
 
         </div>
 
     </div>
+
+    <!-- Project 2 -->
+
+    <div class="project-card">
+
+        <h3>💻 Personal Portfolio Website</h3>
+
+        <p>
+            Designed and developed my personal portfolio website using
+            HTML, CSS and JavaScript featuring responsive design,
+            animations, skills, projects and experience sections.
+        </p>
+
+        <div class="tech-stack">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+        </div>
+
+        <div class="project-buttons">
+
+            <a href="https://github.com/wablesayali11"
+               target="_blank"
+               class="btn">
+               GitHub
+            </a>
+
+            <a href="#"
+               class="btn btn2">
+               Live Demo
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Project 3 -->
+
+    <div class="project-card">
+
+        <h3>🤖 AI Study Assistant</h3>
+
+        <p>
+            Built an AI-powered study assistant interface to help students
+            organize study materials, improve productivity and simplify learning.
+        </p>
+
+        <div class="tech-stack">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>AI</span>
+        </div>
+
+        <div class="project-buttons">
+
+            <a href="https://github.com/wablesayali11/AI-Study-Assistant"
+               target="_blank"
+               class="btn">
+               GitHub
+            </a>
+
+            <a href="#"
+               class="btn btn2">
+               Live Demo
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Project 4 -->
+
+    <div class="project-card">
+
+        <h3>☕ Student Management System</h3>
+
+        <p>
+            Java-based application developed to manage student records
+            using CRUD operations with database connectivity.
+        </p>
+
+        <div class="tech-stack">
+            <span>Java</span>
+            <span>SQL</span>
+            <span>CRUD</span>
+        </div>
+
+        <div class="project-buttons">
+
+            <a href="#"
+               class="btn">
+               GitHub
+            </a>
+
+            <a href="#"
+               class="btn btn2">
+               Coming Soon
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
 
 </section>
 <!-- ================= EDUCATION ================= -->
@@ -615,27 +671,32 @@
         </div>
 
         <!-- Contact Form -->
+    <div class="contact-form">
+    <form id="contact-form">
 
-        <form class="contact-form">
+    <input
+        type="text"
+        name="from_name"
+        placeholder="Your Name"
+        required>
 
-            <input type="text"
-                   placeholder="Your Name"
-                   required>
+    <input
+        type="email"
+        name="from_email"
+        placeholder="Your Email"
+        required>
 
-            <input type="email"
-                   placeholder="Your Email"
-                   required>
+    <textarea
+        name="message"
+        placeholder="Your Message"
+        required></textarea>
 
-            <textarea rows="6"
-                      placeholder="Your Message"
-                      required></textarea>
+    <button type="submit" class="btn">
+        Send Message
+    </button>
 
-            <button class="btn">
-                Send Message
-            </button>
-
-        </form>
-
+</form>
+        
     </div>
 
 </section>
@@ -679,9 +740,14 @@
     <i class="fa-solid fa-arrow-up"></i>
 
 </button>
-    <!-- Typed JS -->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="js/script.js"></script>
+    <!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- Typed JS -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+<!-- Main JS -->
+<script src="js/script.js"></script>
 
 </body>
 
